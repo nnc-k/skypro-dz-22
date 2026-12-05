@@ -22,6 +22,34 @@
         <h1 class="mb-4">Контакты</h1>
         <p>Напишите нам: info@myshop.ru</p>
         <p>Телефон: +7 (999) 123-45-67</p>
+
+        <!-- Блок для сообщения об успехе -->
+        {% if success %}
+            <div class="alert alert-success mt-4" role="alert">
+                Спасибо! Ваше сообщение успешно отправлено.
+            </div>
+        {% endif %}
+
+        <!-- Форма обратной связи -->
+        <div class="mt-5 w-50">
+            <h3>Написать нам</h3>
+            <form method="POST">
+                {% csrf_token %} <!-- Обязательный тег безопасности Django -->
+                <div class="mb-3">
+                    <label for="name" class="form-label">Ваше имя</label>
+                    <input type="text" class="form-control" id="name" name="name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Сообщение</label>
+                    <textarea class="form-control" id="message" name="message" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Отправить</button>
+            </form>
+        </div>
     </div>
 </body>
 </html>
