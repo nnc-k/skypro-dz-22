@@ -17,6 +17,4 @@ class Command(BaseCommand):
         self.stdout.write("Загрузка данных из фикстуры initial_data...")
         call_command("loaddata", "initial_data")
 
-        self.stdout.write(
-            self.style.SUCCESS("Тестовые данные успешно загружены.")
-        )
+        self.stdout.write(self.style.SUCCESS("Тестовые данные успешно загружены."))
