@@ -10,3 +10,4 @@ line_length = 119
 python_version = "3.14"
 ignore_missing_imports = true
 warn_unused_ignores = true
+exclude = ["migrations"]
