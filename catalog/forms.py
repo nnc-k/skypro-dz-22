@@ -10,5 +10,11 @@ class ProductForm(forms.ModelForm):
         model = Product
         fields = ["name", "description", "image", "category", "price"]
         widgets = {
-            "description": forms.Textarea(attrs={"rows": 4}),
+            "name": forms.TextInput(attrs={"class": "form-control"}),
+            "description": forms.Textarea(
+                attrs={"class": "form-control", "rows": 4}
+            ),
+            "image": forms.ClearableFileInput(attrs={"class": "form-control"}),
+            "category": forms.Select(attrs={"class": "form-select"}),
+            "price": forms.NumberInput(attrs={"class": "form-control"}),
         }
