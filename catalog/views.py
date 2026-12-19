@@ -1,24 +1,24 @@
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
+
+from catalog.models import Product
 
 
 def home(request: HttpRequest) -> HttpResponse:
-    return render(request, "home.html")
+    products = Product.objects.all()
+    return render(request, "home.html", {"products": products})
 
 
 def contacts(request: HttpRequest) -> HttpResponse:
-    # Если пришел POST-запрос (форма отправлена)
     if request.method == "POST":
-        # Получаем данные из формы
         name = request.POST.get("name")
         email = request.POST.get("email")
         message = request.POST.get("message")
-
-        # Выводим данные в консоль (чтобы убедиться, что всё работает)
         print(f"\nНовое сообщение от {name} ({email}):\n{message}\n")
-
-        # Рендерим страницу заново, но с флагом success=True
         return render(request, "contacts.html", {"success": True})
-
-    # Если пришел GET-запрос (просто открыли страницу)
     return render(request, "contacts.html")
+
+
+def product_detail(request: HttpRequest, pk: int) -> HttpResponse:
+    product = get_object_or_404(Product, pk=pk)
+    return render(request, "product_detail.html", {"product": product})
