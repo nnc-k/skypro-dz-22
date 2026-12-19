@@ -3,15 +3,20 @@
 {% block title %}{{ product.name }}{% endblock %}
 
 {% block content %}
+<a href="{% url 'home' %}" class="btn btn-secondary mb-3">← Назад к товарам</a>
+
 <h1>{{ product.name }}</h1>
 
-{% if product.image %}
-    <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-width: 400px;">
-{% endif %}
-
-<p><strong>Цена:</strong> {{ product.price }} руб.</p>
-<p><strong>Категория:</strong> {{ product.category.name }}</p>
-<p>{{ product.description }}</p>
-
-<p><a href="{% url 'home' %}">← Назад к списку товаров</a></p>
+<div class="row mt-3">
+    <div class="col-md-5">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid rounded">
+        {% endif %}
+    </div>
+    <div class="col-md-7">
+        <p><strong>Цена:</strong> {{ product.price }} руб.</p>
+        <p><strong>Категория:</strong> {{ product.category.name }}</p>
+        <p>{{ product.description }}</p>
+    </div>
+</div>
 {% endblock %}
