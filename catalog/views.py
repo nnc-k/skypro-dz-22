@@ -1,6 +1,7 @@
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 
+from catalog.forms import ProductForm
 from catalog.models import Product
 
 
@@ -22,3 +23,14 @@ def contacts(request: HttpRequest) -> HttpResponse:
 def product_detail(request: HttpRequest, pk: int) -> HttpResponse:
     product = get_object_or_404(Product, pk=pk)
     return render(request, "product_detail.html", {"product": product})
+
+
+def product_create(request: HttpRequest) -> HttpResponse:
+    if request.method == "POST":
+        form = ProductForm(request.POST, request.FILES)
+        if form.is_valid():
+            product = form.save()
+            return redirect("product_detail", pk=product.pk)
+    else:
+        form = ProductForm()
+    return render(request, "product_create.html", {"form": form})
