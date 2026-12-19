@@ -1,3 +1,4 @@
+from django.core.paginator import Paginator
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -7,7 +8,10 @@ from catalog.models import Product
 
 def home(request: HttpRequest) -> HttpResponse:
     products = Product.objects.all()
-    return render(request, "home.html", {"products": products})
+    paginator = Paginator(products, 2)
+    page_number = request.GET.get("page")
+    page_obj = paginator.get_page(page_number)
+    return render(request, "home.html", {"page_obj": page_obj})
 
 
 def contacts(request: HttpRequest) -> HttpResponse:
