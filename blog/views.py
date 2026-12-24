@@ -1,3 +1,5 @@
+from django.conf import settings
+from django.core.mail import send_mail
 from django.urls import reverse, reverse_lazy
 from django.views.generic import (
     CreateView,
@@ -33,6 +35,19 @@ class BlogPostDetailView(DetailView):
         obj = super().get_object(queryset)
         obj.views_count += 1
         obj.save(update_fields=["views_count"])
+
+        if obj.views_count == 100:
+            send_mail(
+                subject="Поздравляем! Статья набрала 100 просмотров",
+                message=(
+                    f'Статья «{obj.title}» достигла 100 просмотров! '
+                    f"Поздравляем с достижением."
+                ),
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[settings.DEFAULT_FROM_EMAIL],
+                fail_silently=False,
+            )
+
         return obj
 
 
@@ -64,4 +79,3 @@ class BlogPostDeleteView(DeleteView):
     model = BlogPost
     template_name = "blog/blogpost_confirm_delete.html"
     success_url = reverse_lazy("blog_list")
-    
