@@ -25,9 +25,7 @@ class ContactsView(TemplateView):
 
     template_name = "contacts.html"
 
-    def post(
-        self, request: HttpRequest, *args, **kwargs
-    ) -> HttpResponse:
+    def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
         name = request.POST.get("name")
         email = request.POST.get("email")
         message = request.POST.get("message")

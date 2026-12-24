@@ -37,12 +37,11 @@ class BlogPostDetailView(DetailView):
         obj.save(update_fields=["views_count"])
 
         if obj.views_count == 100:
+            subject = "Поздравляем! Статья набрала 100 просмотров"
+            message = f"Статья «{obj.title}» достигла 100 просмотров. " "Поздравляем с достижением!"
             send_mail(
-                subject="Поздравляем! Статья набрала 100 просмотров",
-                message=(
-                    f'Статья «{obj.title}» достигла 100 просмотров! '
-                    f"Поздравляем с достижением."
-                ),
+                subject=subject,
+                message=message,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 recipient_list=[settings.DEFAULT_FROM_EMAIL],
                 fail_silently=False,
